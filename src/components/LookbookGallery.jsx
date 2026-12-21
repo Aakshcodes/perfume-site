@@ -5,16 +5,17 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
+import { asset } from "../utils/asset";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 const PLATES = [
-  { src: "/media/plate_01_floating.webp", caption: "Floating Hero · Slate Blue Gobo Study" },
-  { src: "/media/plate_02_base_macro.webp", caption: "Optical Flint Base · Macro Refraction" },
-  { src: "/media/plate_03_pedestal.webp", caption: "Architectural Pedestal · Daylight Study" },
-  { src: "/media/plate_04_atomizer.webp", caption: "Machined Chrome Atomizer · Cap Release" },
-  { src: "/media/plate_05_dual.webp", caption: "Dual Vessel Choreography" },
-  { src: "/media/plate_06_packshot.webp", caption: "Complete Presentation Packshot" },
+  { src: asset("/media/plate_01_floating.webp"), caption: "Floating Hero · Slate Blue Gobo Study" },
+  { src: asset("/media/plate_02_base_macro.webp"), caption: "Optical Flint Base · Macro Refraction" },
+  { src: asset("/media/plate_03_pedestal.webp"), caption: "Architectural Pedestal · Daylight Study" },
+  { src: asset("/media/plate_04_atomizer.webp"), caption: "Machined Chrome Atomizer · Cap Release" },
+  { src: asset("/media/plate_05_dual.webp"), caption: "Dual Vessel Choreography" },
+  { src: asset("/media/plate_06_packshot.webp"), caption: "Complete Presentation Packshot" },
 ];
 
 export function LookbookGallery() {

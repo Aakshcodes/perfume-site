@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { asset } from "../utils/asset";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -12,28 +13,28 @@ const ACCORDS = [
     title: "Bergamot & Dark Cassis",
     body: "Cold-pressed Calabrian bergamot opens like light hitting beveled crystal, sharpened by crushed blackcurrant leaf.",
     spec: "First 15 Minutes",
-    img: "/media/plate_01_floating.webp",
+    img: asset("/media/plate_01_floating.webp"),
   },
   {
     phase: "Fragrance Heart",
     title: "Damask Rose & Plum",
     body: "Velvety crimson rose absolute folds into macerated midnight plum — luminous, tactile, and unapologetically bold.",
     spec: "Hours 1 – 5",
-    img: "/media/plate_03_pedestal.webp",
+    img: asset("/media/plate_03_pedestal.webp"),
   },
   {
     phase: "Mineral Base",
     title: "Smoked Cedar & Skin Musk",
     body: "Dry Atlas cedarwood and resinous ambergris settle close to warmth, echoing the weight of the flint-glass base.",
     spec: "Hours 5 – 10+",
-    img: "/media/plate_02_base_macro.webp",
+    img: asset("/media/plate_02_base_macro.webp"),
   },
   {
     phase: "Extrait Trail",
     title: "Silver Aldehyde Veil",
     body: "A cool metallic shimmer lingers in the air after motion — restrained projection crafted for evening presence.",
     spec: "22% Concentration",
-    img: "/media/plate_05_dual.webp",
+    img: asset("/media/plate_05_dual.webp"),
   },
 ];
 

@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { useInView } from "../hooks/useInView";
+import { asset } from "../utils/asset";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -135,14 +136,14 @@ export function ScreeningRoom() {
 
       <div className="screening__grid">
         <CinemaPlayer
-          src="/media/campaign_16x9.mp4"
-          poster="/media/plate_03_pedestal.webp"
+          src={asset("/media/campaign_16x9.mp4")}
+          poster={asset("/media/plate_03_pedestal.webp")}
           label="Director's Cut · 16:9 · 15s (Custom Luxury SFX)"
           ratioClass="cinema-frame--wide"
         />
         <CinemaPlayer
-          src="/media/campaign_9x16.mp4"
-          poster="/media/plate_01_floating.webp"
+          src={asset("/media/campaign_9x16.mp4")}
+          poster={asset("/media/plate_01_floating.webp")}
           label="Cycles Optical Reel · 9:16 · 6.8s"
           ratioClass="cinema-frame--tall"
         />

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { asset } from "../utils/asset";
 
 export const EDITION_PRESETS = {
   silver: {
@@ -33,7 +34,7 @@ export function PerfumeModel({
   boxBaseRef,
   boxLidRef,
 }) {
-  const { scene } = useGLTF("/models/vaity_dame_opt.glb");
+  const { scene } = useGLTF(asset("/models/vaity_dame_opt.glb"));
 
   // Clone scene AND materials once per instance so edition changes never leak across canvases
   const cloned = useMemo(() => {
@@ -143,4 +144,4 @@ export function PerfumeModel({
   return <primitive object={cloned} />;
 }
 
-useGLTF.preload("/models/vaity_dame_opt.glb");
+useGLTF.preload(asset("/models/vaity_dame_opt.glb"));

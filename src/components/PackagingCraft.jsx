@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { SilkBackdropShader } from "./SilkBackdropShader";
+import { asset } from "../utils/asset";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -65,7 +66,7 @@ export function PackagingCraft() {
 
       <div
         className="packaging__wave-bg"
-        style={{ backgroundImage: "url(/media/purple_wave_pattern.webp)" }}
+        style={{ backgroundImage: `url(${asset("/media/purple_wave_pattern.webp")})` }}
         aria-hidden="true"
       />
 
@@ -96,7 +97,7 @@ export function PackagingCraft() {
 
         <div className="packaging__plate">
           <img
-            src="/media/plate_06_packshot.webp"
+            src={asset("/media/plate_06_packshot.webp")}
             alt="VAITY bottle flanked by plum V-cutout box and magenta DAME sleeve"
             loading="lazy"
           />

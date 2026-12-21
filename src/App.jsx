@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { asset } from "./utils/asset";
 import { SmoothScroll } from "./components/SmoothScroll";
 import { Preloader } from "./components/Preloader";
 import { EditorialHeader } from "./components/EditorialHeader";
@@ -68,8 +69,8 @@ export default function App() {
   return (
     <SmoothScroll>
       <div ref={pageRef}>
-        <audio ref={chimeRef} src="/audio/cap_chime.mp3" preload="auto" />
-        <audio ref={sweepRef} src="/audio/sweep_air.mp3" preload="auto" />
+        <audio ref={chimeRef} src={asset("/audio/cap_chime.mp3")} preload="auto" />
+        <audio ref={sweepRef} src={asset("/audio/sweep_air.mp3")} preload="auto" />
 
         <Preloader onComplete={() => setReady(true)} />
 
