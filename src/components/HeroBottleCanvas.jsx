@@ -10,15 +10,17 @@ function HeroBottleRig() {
   const boxBaseRef = useRef();
   const boxLidRef = useRef();
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!rigRef.current) return;
     if (boxBaseRef.current) boxBaseRef.current.visible = false;
     if (boxLidRef.current) boxLidRef.current.visible = false;
 
+    const dt = Math.min(delta, 0.05);
+    const alpha = 1 - Math.exp(-5.0 * dt);
     const targetY = -0.25 + state.pointer.x * 0.24;
     const targetX = 0.05 - state.pointer.y * 0.12;
-    rigRef.current.rotation.y += (targetY - rigRef.current.rotation.y) * 0.05;
-    rigRef.current.rotation.x += (targetX - rigRef.current.rotation.x) * 0.05;
+    rigRef.current.rotation.y += (targetY - rigRef.current.rotation.y) * alpha;
+    rigRef.current.rotation.x += (targetX - rigRef.current.rotation.x) * alpha;
   });
 
   return (

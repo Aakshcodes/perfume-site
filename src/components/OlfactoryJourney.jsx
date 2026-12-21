@@ -59,12 +59,13 @@ export function OlfactoryJourney() {
             start: "top 80%",
           },
         });
+        return () => split.revert();
       });
 
       mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
         const track = trackRef.current;
         if (!track) return;
-        const getScrollDist = () => track.scrollWidth - window.innerWidth;
+        const getScrollDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
         const horizTween = gsap.to(track, {
           x: () => -getScrollDist(),

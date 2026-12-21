@@ -102,11 +102,14 @@ function SilkPlane({ colorA, colorB, accent, grain }) {
   useFrame((state, delta) => {
     const m = matRef.current;
     if (!m) return;
-    m.uniforms.uTime.value += Math.min(delta, 0.05);
-    mouseRef.current.x += (state.pointer.x - mouseRef.current.x) * 0.04;
-    mouseRef.current.y += (state.pointer.y - mouseRef.current.y) * 0.04;
+    const dt = Math.min(delta, 0.05);
+    m.uniforms.uTime.value += dt;
+    const pointerAlpha = 1 - Math.exp(-4.0 * dt);
+    const velAlpha = 1 - Math.exp(-6.0 * dt);
+    mouseRef.current.x += (state.pointer.x - mouseRef.current.x) * pointerAlpha;
+    mouseRef.current.y += (state.pointer.y - mouseRef.current.y) * pointerAlpha;
     m.uniforms.uMouse.value.copy(mouseRef.current);
-    m.uniforms.uScrollVel.value += (scrollState.velocity - m.uniforms.uScrollVel.value) * 0.08;
+    m.uniforms.uScrollVel.value += (scrollState.velocity - m.uniforms.uScrollVel.value) * velAlpha;
   });
 
   return (
@@ -131,21 +134,26 @@ export function SilkBackdropShader({
   grain = 0.018,
   className = "",
 }) {
-  const [wrapRef, inView] = useInView("160px 0px");
+  const [wrapRef, inView] = useInView("260px 0px");
 
   return (
     <div
       ref={wrapRef}
       className={`silk-shader-bg ${className}`}
+      style={{
+        background: `linear-gradient(135deg, ${colorA} 0%, ${colorB} 100%)`,
+      }}
       aria-hidden="true"
     >
-      <Canvas
-        frameloop={inView ? "always" : "never"}
-        dpr={[1, 1]}
-        gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
-      >
-        <SilkPlane colorA={colorA} colorB={colorB} accent={accent} grain={grain} />
-      </Canvas>
+      {inView && (
+        <Canvas
+          frameloop="always"
+          dpr={[1, 1]}
+          gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
+        >
+          <SilkPlane colorA={colorA} colorB={colorB} accent={accent} grain={grain} />
+        </Canvas>
+      )}
     </div>
   );
 }

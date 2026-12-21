@@ -1,8 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -19,6 +20,24 @@ const PLATES = [
 export function LookbookGallery() {
   const scopeRef = useRef(null);
   const [selected, setSelected] = useState(null);
+  const lenis = useLenis();
+
+  // Pause Lenis background scroll while lightbox is open & support Escape key
+  useEffect(() => {
+    if (!selected) {
+      lenis?.start();
+      return;
+    }
+    lenis?.stop();
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      lenis?.start();
+    };
+  }, [selected, lenis]);
 
   useGSAP(
     () => {

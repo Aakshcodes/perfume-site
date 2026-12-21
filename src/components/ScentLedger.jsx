@@ -65,6 +65,8 @@ export function ScentLedger() {
 
   useGSAP(
     () => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
       gsap.fromTo(
         ".ledger__fill",
         { scaleX: 0 },
@@ -74,6 +76,11 @@ export function ScentLedger() {
           stagger: 0.08,
           ease: "power3.out",
           overwrite: "auto",
+          scrollTrigger: {
+            trigger: ".ledger__rows",
+            start: "top 86%",
+            once: true,
+          },
         }
       );
     },

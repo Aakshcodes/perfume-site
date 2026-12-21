@@ -42,23 +42,27 @@ function AnatomyStage({ activeIdx }) {
   const boxBaseRef = useRef();
   const boxLidRef = useRef();
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (boxBaseRef.current) boxBaseRef.current.visible = false;
     if (boxLidRef.current) boxLidRef.current.visible = false;
     if (!rigRef.current) return;
+
+    const dt = Math.min(delta, 0.05);
+    const rigAlpha = 1 - Math.exp(-5.5 * dt);
+    const capAlpha = 1 - Math.exp(-7.0 * dt);
 
     const rotTargets = [0.22, -0.58, 0.35, -0.15];
     const yTargets = [-0.52, -0.58, -0.78, -0.68];
     const scaleTargets = [1.18, 1.24, 1.38, 1.25];
 
-    rigRef.current.rotation.y += (rotTargets[activeIdx] - rigRef.current.rotation.y) * 0.06;
-    rigRef.current.position.y += (yTargets[activeIdx] - rigRef.current.position.y) * 0.06;
-    const sc = rigRef.current.scale.x + (scaleTargets[activeIdx] - rigRef.current.scale.x) * 0.06;
+    rigRef.current.rotation.y += (rotTargets[activeIdx] - rigRef.current.rotation.y) * rigAlpha;
+    rigRef.current.position.y += (yTargets[activeIdx] - rigRef.current.position.y) * rigAlpha;
+    const sc = rigRef.current.scale.x + (scaleTargets[activeIdx] - rigRef.current.scale.x) * rigAlpha;
     rigRef.current.scale.setScalar(sc);
 
     if (capRef.current) {
       const capY = activeIdx === 2 ? 1.62 : 1.09;
-      capRef.current.position.y += (capY - capRef.current.position.y) * 0.08;
+      capRef.current.position.y += (capY - capRef.current.position.y) * capAlpha;
     }
   });
 

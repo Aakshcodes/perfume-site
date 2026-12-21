@@ -25,26 +25,32 @@ export function ManifestoSection() {
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (prefersReduced) return;
 
-      // Infinite seamless marquee reacting smoothly to Lenis scroll velocity
-      const tween = gsap.to(trackRef.current, {
-        xPercent: -50,
-        duration: 28,
-        ease: "none",
-        repeat: -1,
-      });
-
-      const skewTo = gsap.quickTo(trackRef.current, "skewX", {
-        duration: 0.4,
+      // Infinite seamless marquee with wrap() so UP and DOWN scroll never stall at 0
+      const track = trackRef.current;
+      const setX = gsap.quickSetter(track, "xPercent");
+      const wrap = gsap.utils.wrap(-50, 0);
+      const skewTo = gsap.quickTo(track, "skewX", {
+        duration: 0.42,
         ease: "power3.out",
       });
 
-      const onTick = () => {
-        const vel = scrollState.velocity;
-        const clampedSkew = Math.max(-7, Math.min(7, vel * -0.18));
+      let pos = 0;
+      let smoothVel = 0;
+      const baseSpeed = 1.85; // % per second
+
+      const onTick = (_, deltaMs) => {
+        const dt = Math.min(deltaMs / 1000, 0.05);
+        const rawVel = scrollState.velocity;
+        smoothVel += (rawVel - smoothVel) * (1 - Math.exp(-6.0 * dt));
+
+        // Drive direction & velocity cleanly without ever hitting a boundary
+        const dir = smoothVel < -0.5 ? -1 : 1;
+        const speed = baseSpeed + Math.min(14, Math.abs(smoothVel) * 0.28);
+        pos = wrap(pos - dir * speed * dt);
+        setX(pos);
+
+        const clampedSkew = Math.max(-6, Math.min(6, smoothVel * -0.14));
         skewTo(clampedSkew);
-        const targetRate =
-          (scrollState.direction || 1) * (1 + Math.min(2.4, Math.abs(vel) * 0.045));
-        tween.timeScale(targetRate);
       };
 
       gsap.ticker.add(onTick);

@@ -34,7 +34,29 @@ export function PerfumeModel({
   boxLidRef,
 }) {
   const { scene } = useGLTF("/models/vaity_dame_opt.glb");
-  const cloned = useMemo(() => scene.clone(true), [scene]);
+
+  // Clone scene AND materials once per instance so edition changes never leak across canvases
+  const cloned = useMemo(() => {
+    const root = scene.clone(true);
+    root.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      obj.material = Array.isArray(obj.material)
+        ? obj.material.map((m) => m.clone())
+        : obj.material.clone();
+    });
+    return root;
+  }, [scene]);
+
+  // Dispose cloned/created materials on unmount to prevent GPU memory leaks
+  useEffect(() => {
+    return () => {
+      cloned.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => m.dispose?.());
+      });
+    };
+  }, [cloned]);
 
   // Single-pass physical Fresnel glass (zero extra transmission render-target pass!)
   useEffect(() => {
@@ -50,6 +72,8 @@ export function PerfumeModel({
     if (boxBaseRef) boxBaseRef.current = boxBaseNode;
     if (boxLidRef) boxLidRef.current = boxLidNode;
 
+    const disposables = [];
+
     cloned.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;
       const mat = obj.material;
@@ -57,7 +81,7 @@ export function PerfumeModel({
 
       if (mName.includes("Bottle_Glass") || mName.includes("Bottle_Base_Refract")) {
         const isBase = mName.includes("Base");
-        obj.material = new THREE.MeshPhysicalMaterial({
+        const nextMat = new THREE.MeshPhysicalMaterial({
           name: mName,
           color: new THREE.Color(preset.glassTint),
           transparent: true,
@@ -71,9 +95,12 @@ export function PerfumeModel({
           envMapIntensity: 1.9,
           depthWrite: false,
         });
+        mat.dispose?.();
+        obj.material = nextMat;
+        disposables.push(nextMat);
         obj.renderOrder = isBase ? 2 : 4;
       } else if (mName.includes("Perfume_Liquid")) {
-        obj.material = new THREE.MeshPhysicalMaterial({
+        const nextMat = new THREE.MeshPhysicalMaterial({
           name: mName,
           color: new THREE.Color(preset.liquidColor),
           transparent: true,
@@ -85,6 +112,9 @@ export function PerfumeModel({
           envMapIntensity: 1.35,
           depthWrite: true,
         });
+        mat.dispose?.();
+        obj.material = nextMat;
+        disposables.push(nextMat);
         obj.renderOrder = 1;
       } else if (mName.includes("Atomizer_Chrome")) {
         mat.color = new THREE.Color("#f0f3f8");
@@ -104,6 +134,10 @@ export function PerfumeModel({
         mat.roughness = 0.42;
       }
     });
+
+    return () => {
+      disposables.forEach((m) => m.dispose?.());
+    };
   }, [cloned, edition, bottleRef, capRef, boxBaseRef, boxLidRef]);
 
   return <primitive object={cloned} />;

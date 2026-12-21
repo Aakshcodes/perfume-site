@@ -10,10 +10,10 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 function CinemaPlayer({ src, poster, label, ratioClass }) {
   const videoRef = useRef(null);
+  const progressBarRef = useRef(null);
   const [wrapRef, inView] = useInView("120px 0px");
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
 
   // Auto-pause off-screen 1080p videos to keep scroll decoding at zero
   useEffect(() => {
@@ -58,7 +58,9 @@ function CinemaPlayer({ src, poster, label, ratioClass }) {
           preload="metadata"
           onTimeUpdate={(e) => {
             const v = e.currentTarget;
-            if (v.duration) setProgress((v.currentTime / v.duration) * 100);
+            if (v.duration && progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+            }
           }}
         />
       </div>
@@ -85,7 +87,7 @@ function CinemaPlayer({ src, poster, label, ratioClass }) {
         </div>
       </figcaption>
       <div className="cinema-progress">
-        <div className="cinema-progress__fill" style={{ width: `${progress}%` }} />
+        <div ref={progressBarRef} className="cinema-progress__fill" />
       </div>
     </figure>
   );
