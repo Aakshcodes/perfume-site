@@ -1,0 +1,64 @@
+/* ==========================================================================
+   VAITY / DAME — 3-Layer Design Token Architecture
+   Primitive -> Semantic -> Component
+   Split-Complementary Chiaroscuro Palette (extracted from physical product)
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive Color Palette */
+  --p-alabaster-100: #eae7e1;
+  --p-alabaster-200: #dedad2;
+  --p-obsidian-950: #0d0713;
+  --p-obsidian-900: #170f21;
+  --p-plum-800: #2c143c;
+  --p-plum-700: #43205a;
+  --p-rose-500: #c2296e;
+  --p-rose-400: #e45a97;
+  --p-rose-100: #fad2e3;
+  --p-ivory-50: #f4f1eb;
+  --p-mist-400: #a59ab2;
+  --p-slate-600: #5c5466;
+  --p-sterling-300: #d2d6dc;
+  --p-ink-950: #110d17;
+
+  /* Layer 1: Primitive Typography */
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --fs-monumental: clamp(4.2rem, 15.5vw, 14.5rem);
+  --fs-display-xl: clamp(2.6rem, 6.4vw, 6.2rem);
+  --fs-display-lg: clamp(2rem, 4.2vw, 3.8rem);
+  --fs-body-lg: clamp(1.05rem, 1.4vw, 1.28rem);
+  --fs-body: 0.96rem;
+  --fs-meta: 0.78rem;
+
+  /* Spacing & Layout */
+  --gutter: clamp(20px, 5vw, 72px);
+  --header-h: 72px;
+
+  /* Layer 2: Semantic World Tokens */
+  --world-alabaster-bg: var(--p-alabaster-100);
+  --world-alabaster-ink: var(--p-ink-950);
+  --world-alabaster-muted: var(--p-slate-600);
+  --world-alabaster-rule: rgba(17, 13, 23, 0.16);
+
+  --world-obsidian-bg: var(--p-obsidian-950);
+  --world-obsidian-ink: var(--p-ivory-50);
+  --world-obsidian-muted: var(--p-mist-400);
+  --world-obsidian-rule: rgba(244, 241, 235, 0.16);
+
+  --world-plum-bg: var(--p-plum-800);
+  --world-plum-ink: var(--p-ivory-50);
+  --world-plum-muted: #c9b2ce;
+  --world-plum-rule: rgba(246, 240, 245, 0.18);
+
+  --world-rose-bg: var(--p-rose-500);
+  --world-rose-ink: #fff8fa;
+  --world-rose-muted: var(--p-rose-100);
+  --world-rose-rule: rgba(255, 248, 250, 0.28);
+
+  /* Layer 3: Component Defaults */
+  --accent: var(--p-rose-500);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
